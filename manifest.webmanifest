@@ -1,0 +1,17 @@
+{
+  "name": "Clash Royale AI Mobile v0.3",
+  "short_name": "CR AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#091321",
+  "theme_color": "#0b1220",
+  "description": "Simulador táctico independiente con seguimiento de cartas y predicción heurística.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

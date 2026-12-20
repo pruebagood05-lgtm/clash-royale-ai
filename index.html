@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="Simulador táctico independiente Clash Royale AI Mobile">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>Clash Royale AI Mobile v0.3</title></head>
+<body>
+<header><div class="brand"><span class="logo">AI</span><div><b>CLASH ROYALE AI</b><small>TACTICAL ENGINE · v0.3</small></div></div><span class="live"><i></i> SIMULADOR LOCAL</span></header>
+<main>
+<section class="intro"><div><label>COMANDO CENTRAL</label><h1>Piensa antes.<br><em>Defiende mejor.</em></h1><p>Seguimiento de ciclo · predicción · búsqueda de jugadas · control de elixir</p></div><div class="core">◈<small>TACTICAL CORE</small></div></section>
+<section class="stats">
+<div><small>ELIXIR PROPIO</small><b id="elixir">5.0</b><div class="bar"><i id="elixirFill"></i></div></div>
+<div><small>TIEMPO RESTANTE</small><b id="time">02:00</b><span id="phase" class="muted">Elixir x1</span></div>
+<div><small>ELIXIR RIVAL (EST.)</small><b id="enemyElixir">5.0</b><div class="bar red"><i id="enemyElixirFill"></i></div></div>
+</section>
+<section class="panel">
+<div class="heading"><div><label>ARENA DE ENTRENAMIENTO</label><h2>Partida simulada</h2></div><span id="status" class="tag">PREPARADA</span></div>
+<div class="arena" id="arena">
+<div class="lane l"></div><div class="lane r"></div><div class="river"></div><div class="bridge bl"></div><div class="bridge br"></div>
+<div class="tower enemy king"><b>♜</b><span id="eKing">1800</span><small>TORRE RIVAL</small></div>
+<div class="tower enemy tl"><b>♖</b><span id="eLeft">900</span></div><div class="tower enemy tr"><b>♖</b><span id="eRight">900</span></div>
+<div class="tower ally blt"><b>♖</b><span id="pLeft">900</span></div><div class="tower ally brt"><b>♖</b><span id="pRight">900</span></div>
+<div class="tower ally king"><b>♜</b><span id="pKing">1800</span><small>TU TORRE</small></div>
+<div id="units"></div><div id="toast" class="toast">Inicia la partida para activar el simulador</div>
+</div>
+<div class="actions"><button class="mainbtn" id="start">▶ Iniciar partida</button><button id="pilot" class="alt">◎ Activar piloto IA</button><button id="reset" class="alt">↻ Reiniciar</button></div>
+<p class="hint">Selecciona una carta y toca tu mitad de la arena para desplegarla. El piloto puede jugar automáticamente dentro de este simulador.</p>
+</section>
+<div class="cols">
+<section class="panel"><div class="heading"><div><label>TU MAZO</label><h2>Mano disponible</h2></div><span class="tag">4 CARTAS</span></div><div id="hand" class="hand"></div><div id="cardHint" class="muted hint">Selecciona una carta para ver su función.</div></section>
+<section class="panel"><label>RECOMENDACIÓN DEL CEREBRO</label><h2>AI Tactical Core</h2><div id="recommendation" class="recommend">Esperando el inicio de la partida.</div><div class="subhead">REGISTRO DE DECISIONES</div><div id="log" class="log"></div></section>
+</div>
+<div class="cols">
+<section class="panel"><div class="heading"><div><label>ENEMY TRACKER</label><h2>Ciclo rival estimado</h2></div><span class="tag cyan">OBSERVADO</span></div><div id="enemyCycle" class="cycle"></div><p class="hint">Las cartas vistas se registran; las restantes son estimaciones basadas en el ciclo configurado, no información oculta real.</p></section>
+<section class="panel"><div class="heading"><div><label>PREDICTION ENGINE</label><h2>Posibles jugadas rivales</h2></div><span class="tag cyan">HEURÍSTICA</span></div><div id="predictions" class="predictions"></div><div class="subhead">AMENAZA ACTUAL</div><div id="threat" class="muted">Todavía no hay amenazas detectadas.</div></section>
+</div>
+<section class="panel"><div class="heading"><div><label>DECK ANALYZER + LOOKAHEAD</label><h2>Evaluación de tus opciones</h2></div><span class="tag">3 PASOS ADELANTE</span></div><div id="analysis" class="analysis"></div><p class="hint">El motor compara coste, amenaza, cobertura y valor estimado de las siguientes respuestas. Es una búsqueda heurística demostrativa, no un modelo neuronal entrenado.</p></section>
+<footer>CLASH ROYALE AI MOBILE · SIMULADOR INDEPENDIENTE · v0.3</footer>
+</main><script src="app.js"></script></body></html>
